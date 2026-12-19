@@ -74,3 +74,6 @@
 /* très grand texte : le mur grandit avec lui, le décor reste dessous, sans peinture */
 @media(max-width:20em){.mur{min-height:0}.mots{padding-bottom:92vw}.peint{top:auto;height:125vw;-webkit-mask:linear-gradient(transparent,#000 25%);mask:linear-gradient(transparent,#000 25%)}.peindre .brut{display:none}.scene{position:relative;top:0}.carrousel .cartes{--carte:88vw}.carrousel .cartes li{min-height:0}.carrousel h3,.carrousel .btn{hyphens:auto}.carrousel h3{font-size:1.2rem!important}.carrousel .appel{padding-inline:1rem}.carrousel .appel .btn{padding-inline:.6rem}}
 @media(prefers-reduced-motion:reduce){.scene{position:relative;top:0}.carrousel .cartes{scroll-behavior:auto}}
+
+/* photo du texte de Thomas : garder les deux couteaux dans le cadre */
+.recit-thomas>img{object-position:12% 42%}
