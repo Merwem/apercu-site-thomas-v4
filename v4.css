@@ -48,7 +48,6 @@
 /* ---------- apparitions */
 .anime .ap{opacity:0;translate:0 1.5rem;transition:opacity .6s ease-out var(--r,0s),translate .75s cubic-bezier(.2,.75,.2,1) var(--r,0s)}
 .anime .ap.vu{opacity:1;translate:0}
-.reperes b{font-variant-numeric:tabular-nums}
 
 /* ---------- la photo touchée devient l'image de la page */
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
@@ -60,9 +59,6 @@
 
 @media(max-width:68em){
  .mots{align-items:start}
- .anime .barre{transition:translate .35s cubic-bezier(.2,.75,.2,1),visibility .35s}
- .peindre .barre{translate:0 110%;transition:none!important}
- .anime .barre.cachee{translate:0 110%;visibility:hidden}
 }
 @media(max-width:50em){
  .scene{top:var(--colle,4.2rem)}

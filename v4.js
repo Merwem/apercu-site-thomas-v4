@@ -58,9 +58,9 @@
   };
   if (mur && html.classList.contains('peindre')) matchMedia('(max-width:20em)').matches ? html.classList.remove('peindre') : peindre();
 
-  // ----- 2. Le mur recule, la feuille passe dessus, la barre de contact arrive ensuite
+  // ----- 2. Le mur recule, la feuille passe dessus
   if (mur) {
-    const scene = $('.scene'), voile = $('.voile'), image = $('.peint'), feuille = $('.feuille'), tete = $('.tete'), barre = $('.barre');
+    const scene = $('.scene'), voile = $('.voile'), image = $('.peint'), feuille = $('.feuille'), tete = $('.tete');
     let prevu = false, hauteur = 0, colle = 0, entete = 0, avant = -1;
     const mesurer = () => { hauteur = scene.offsetHeight; entete = tete.offsetHeight; colle = Math.min(entete, innerHeight - hauteur); avant = -1; scene.style.setProperty('--colle', colle + 'px'); suivre(); };
     const suivre = () => {
@@ -68,7 +68,6 @@
       const p = borne((scrollY - Math.max(0, entete - colle)) / (hauteur * .85), 0, 1);
       if (anime && p !== avant) { avant = p; mur.style.transform = p ? `scale(${1 - p * .07})` : ''; voile.style.opacity = p * .5; }
       image.style.visibility = scrollY > hauteur + innerHeight ? 'hidden' : '';
-      if (anime) barre.classList.toggle('cachee', scrollY < hauteur * .25);
     };
     // au clavier, un bouton du mur n'est jamais caché sous la feuille
     scene.addEventListener('focusin', e => { if (e.target.getBoundingClientRect().bottom > feuille.getBoundingClientRect().top - 8) scrollTo({ top: 0, behavior: 'instant' }); });
@@ -112,18 +111,11 @@
     h.insertAdjacentHTML('beforeend', '<svg class="coup" viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M2 9.500C18 4.200 41 5.600 63 4.300 98 2.200 139 2.900 176 3.400c14 .2 29 .4 42 2.300-8 .9-15 .8-22 1.300 7 .5 13 .9 19 2.200-12 .7-25 .5-37 1 4 .4 8 .8 11 1.700-39-.3-79 .7-118 2.200-17 .7-36 2.900-52 1.200 5-1 10-1.300 15-1.900-11 .2-22 .6-32-.7Z"/></svg>');
   });
   if (!anime || !('IntersectionObserver' in window)) return;
-  const compter = b => {
-    const m = b.textContent.match(/^(\d+)(.*)$/); if (!m) return;
-    const t0 = performance.now(), fin = +m[1];
-    const f = t => { const p = borne((t - t0) / 900, 0, 1); b.textContent = Math.round(fin * (1 - (1 - p) ** 3)) + m[2]; if (p < 1) requestAnimationFrame(f); };
-    requestAnimationFrame(f);
-  };
   const oeil = new IntersectionObserver(l => l.forEach(e => {
     if (!e.isIntersecting) return;
     oeil.unobserve(e.target); e.target.classList.add('vu');
-    if (e.target.matches('.reperes li')) compter($('b', e.target));
   }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-  const cibles = $$('main h2, .recit-thomas>img, .promesse blockquote, .reperes li, .valeurs li, .avis li, .aussi li, .contact:not(.complet) .carton');
+  const cibles = $$('main h2, .recit-thomas>img, .valeurs li, .avis li, .faq .liste, .aussi li, .contact:not(.complet) .carton');
   cibles.forEach(c => {
     if (c.getBoundingClientRect().top < innerHeight * .9 && !mur) { c.classList.add('vu'); return; }
     const freres = [...c.parentElement.children].filter(x => cibles.includes(x));
