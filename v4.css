@@ -112,3 +112,49 @@
  .valeurs li{grid-template-columns:minmax(0,1fr)}.valeurs .ico{grid-row:auto;width:3.4rem;height:3.4rem;padding:.85rem;margin-bottom:.8rem}
  .valeurs h3{font-size:1.2rem}.valeurs p{font-size:1rem;line-height:1.45}
 }
+
+/* ---------- réalisations : cartes qui mènent à la page du chantier */
+.chantier h3 a,.chantier h2 a{text-decoration:none}.chantier h3 a:hover{text-decoration:underline;text-decoration-thickness:2px}
+a.compare{display:block}
+.vers{display:block;margin-top:.9rem;text-decoration:none;border-radius:.65rem}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;margin-bottom:.5rem}
+.mini>span{position:relative;aspect-ratio:1;border-radius:.5rem;overflow:hidden;background:var(--sable)}
+.mini img{width:100%;height:100%;object-fit:cover;transition:scale .5s cubic-bezier(.2,.8,.2,1)}.vers:hover .mini img{scale:1.06}
+.mini b{position:absolute;inset:0;display:grid;place-items:center;background:rgb(42 16 21/.62);color:#fff;font-size:1.15rem}
+.vers-texte{display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem;font-weight:700;color:var(--brique)}
+.vers-texte .ico{transition:translate .25s cubic-bezier(.2,.8,.2,1)}.vers:hover .ico{translate:.4rem}
+
+/* ---------- la page d'un chantier */
+.un-chantier{padding-block:clamp(1.2rem,3vw,2.4rem) clamp(3.5rem,7vw,6rem)}
+.un-chantier h1{font-size:clamp(2rem,3.9vw,3.4rem)}
+.un-chantier h2{margin:clamp(2.6rem,5vw,4.4rem) 0 clamp(1.2rem,2.4vw,1.8rem)}
+.retour{display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem;font-weight:700;text-decoration:none;margin-bottom:clamp(.8rem,2vw,1.6rem)}.retour:hover{color:var(--brique)}
+.retour .ico{transform:scaleX(-1);transition:translate .25s}.retour:hover .ico{translate:-.3rem}
+.presente{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.6rem,5vw,4.5rem);align-items:center}
+.presente.seul{grid-template-columns:minmax(0,46rem)}
+.un-chantier .exemple{display:inline-block;margin-bottom:.9rem}
+.un-chantier .lieu{margin-top:.9rem;font-weight:700;color:var(--brique)}.un-chantier .recit{margin-top:1.1rem}
+.absent{padding-block:clamp(3rem,8vw,6rem)}.absent p{margin:1rem 0 1.6rem}
+
+/* galerie : la largeur et la hauteur de chaque photo sont calculées pour remplir les rangées */
+.galerie{display:flex;flex-wrap:wrap;gap:.5rem}
+.galerie button{flex:none;width:calc(50% - .25rem);aspect-ratio:auto;height:11rem;padding:0;border:0;border-radius:.9rem;overflow:hidden;background:var(--sable);cursor:zoom-in}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:scale .6s cubic-bezier(.2,.8,.2,1)}
+.galerie button:hover img{scale:1.035}
+
+/* photo en grand */
+dialog.vision{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:rgb(24 8 11/.96);color:#fff;touch-action:pinch-zoom}
+dialog.vision[open]{display:grid;place-items:center}
+.vision::backdrop{background:none}
+.vision>img{max-width:calc(100vw - 11rem);max-height:calc(100dvh - 7rem);width:auto;height:auto;object-fit:contain;border-radius:.65rem;user-select:none}
+.vision button{position:absolute;display:grid;place-items:center;width:3.2rem;height:3.2rem;border:1.5px solid rgb(255 255 255/.6);border-radius:50%;background:rgb(24 8 11/.6);color:#fff;cursor:pointer;transition:background .2s,color .2s}
+.vision button:hover{background:#fff;color:var(--brun)}.vision :focus-visible{outline-color:#fff}
+.vision svg{width:1.5rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vision .fermer{top:1rem;right:1.2rem}.vision .prec{left:1.2rem;top:calc(50% - 1.6rem)}.vision .suiv{right:1.2rem;top:calc(50% - 1.6rem)}
+.vision .compte{position:absolute;left:0;right:0;bottom:1.1rem;max-width:none;text-align:center;font-weight:700;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.vision[open]{animation:vision .22s ease-out}@keyframes vision{from{opacity:0}}}
+@media(max-width:50em){
+ .presente{grid-template-columns:minmax(0,1fr)}.galerie button{border-radius:.65rem}
+ .vision>img{max-width:100vw;max-height:calc(100dvh - 11rem);border-radius:0}
+ .vision .prec,.vision .suiv{top:auto;bottom:1.2rem}.vision .compte{bottom:2rem}
+}

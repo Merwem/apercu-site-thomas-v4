@@ -53,7 +53,7 @@
   if (zones.length && window.Realisations) Realisations.liste().then(tout => zones.forEach(z => {
     const cat = z.dataset.realisations;
     const remplir = (ul, liste) => { ul.replaceChildren(...liste.map(r => { const li = document.createElement('li'); li.append(Realisations.carte(r, 'h3', true)); return li; })); ul.hidden = false; };
-    const essai = devant => { if (!Realisations.demo) return; const a = document.createElement('p'); a.className = 'essai'; a.textContent = 'Aperçu : ces réalisations sont visibles seulement sur cet appareil.'; devant.before(a); };
+    const essai = devant => { if (!Realisations.demo || tout.every(r => r.deBase)) return; const a = document.createElement('p'); a.className = 'essai'; a.textContent = 'Aperçu : les réalisations ajoutées sont visibles seulement sur cet appareil.'; devant.before(a); };
     if (cat) {
       const liste = tout.filter(r => r.categorie === cat).slice(0, 3), ul = z.querySelector('ul');
       if (!liste.length) return;
