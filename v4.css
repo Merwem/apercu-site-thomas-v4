@@ -2,14 +2,15 @@
 
 /* ---------- arrivée : le mur */
 .scene{position:sticky;z-index:0;top:var(--colle,5.2rem);padding:0;background:var(--brun)}
-.mur{position:relative;display:grid;min-height:max(calc(100svh - 5.3rem),calc(46vw + 13rem));overflow:hidden;background:#5a1c29;transform-origin:50% 0;isolation:isolate}
+.mur{position:relative;display:grid;min-height:max(calc(100svh - 5.3rem),calc(46vw + 13rem));overflow:hidden;background:#b97a59;transform-origin:50% 0;isolation:isolate}
 .peint,.peint img{position:absolute;inset:0;width:100%;height:100%}.peint img{object-fit:cover;object-position:50% 100%}
-.mots{position:relative;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:1.4rem clamp(2rem,5vw,5rem);align-items:end;align-self:start;padding-top:clamp(1.8rem,5svh,3.4rem);color:#fff}
-.scene h1{font-size:clamp(2.35rem,4.7vw,4.2rem)}.scene h1 span{font-weight:800}.scene h1 .l2{font-weight:400}.scene h1 .activites{color:var(--rose);font-weight:600}
+.mots{position:relative;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:1.4rem clamp(2rem,5vw,5rem);align-items:end;align-self:start;padding-top:clamp(1.8rem,5svh,3.4rem);color:var(--brun)}
+.scene h1{font-size:clamp(2.35rem,4.7vw,4.2rem)}.scene h1 span{font-weight:800}.scene h1 .l2{font-weight:400}.scene h1 .activites{color:var(--brun);font-weight:700}
 .mots p{font-size:1.2rem;line-height:1.45}
 .mots .actions{position:relative;z-index:3}
-.mots .btn{background:#fff;border-color:#fff;color:var(--brique)}.mots .btn:hover{background:var(--rose);border-color:var(--rose)}
-.mots .btn.vide{background:rgb(42 16 21/.72);border-color:#fff;color:#fff}.mots .btn.vide:hover{background:#fff;color:var(--brun)}
+.mots p{font-weight:600}
+.mots .btn{background:var(--brique);border-color:var(--brique);color:#fff}.mots .btn:hover{background:var(--brique2);border-color:var(--brique2)}
+.mots .btn.vide{background:#fff;border-color:#fff;color:var(--brun)}.mots .btn.vide:hover{background:var(--sable);border-color:var(--sable);color:var(--brun)}
 .scene :focus-visible{outline-color:#fff;outline-offset:4px;box-shadow:0 0 0 4px var(--brun)}
 .brut{display:none;position:absolute;inset:0;z-index:2;pointer-events:none}
 .brut canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -75,5 +76,39 @@
 @media(max-width:20em){.mur{min-height:0}.mots{padding-bottom:92vw}.peint{top:auto;height:125vw;-webkit-mask:linear-gradient(transparent,#000 25%);mask:linear-gradient(transparent,#000 25%)}.peindre .brut{display:none}.scene{position:relative;top:0}.carrousel .cartes{--carte:88vw}.carrousel .cartes li{min-height:0}.carrousel h3,.carrousel .btn{hyphens:auto}.carrousel h3{font-size:1.2rem!important}.carrousel .appel{padding-inline:1rem}.carrousel .appel .btn{padding-inline:.6rem}}
 @media(prefers-reduced-motion:reduce){.scene{position:relative;top:0}.carrousel .cartes{scroll-behavior:auto}}
 
-/* photo du texte de Thomas : garder les deux couteaux dans le cadre */
-.recit-thomas>img{object-position:12% 42%}
+/* ---------- bords peints à la brosse, entre les sections */
+.valeurs,body>footer{position:relative;z-index:1}
+.valeurs::before,.valeurs::after,body>footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:clamp(1.1rem,2.4vw,1.9rem);background:inherit;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 32' preserveAspectRatio='none'%3E%3Cpath d='M0 32V20.4L9 21.3L18 20.8L27 21.0L36 20.0L45 18.7L54 18.5L63 17.5L72 17.7L81 18.6L90 18.6L99 19.6L108 19.8L117 19.2L126 19.6L135 18.9L144 18.8L153 19.5L162 19.2L171 19.8L180 19.8L189 18.5L198 17.9L207 16.1L216 14.4L225 13.9L234 12.7L243 12.8L252 13.3L261 12.8L270 13.4L279 13.1L288 12.5L297 13.1L306 13.0L315 13.8L324 15.4L333 15.9L342 17.2L351 17.6L360 16.9L369 17.0L378 15.9L387 15.4L396 15.9L405 15.6L414 16.5L423 17.2L432 16.9L441 17.5L450 17.2L459 17.0L468 18.0L477 18.3L486 19.7L495 21.3L504 21.8L513 22.8L522 22.7L531 21.7L540 21.5L549 20.2L558 19.7L567 19.8L576 19.0L585 19.0L594 18.5L603 17.0L612 16.5L621 15.2L630 14.4L639 14.9L648 14.7L657 15.7L666 16.7L675 16.5L684 17.0L693 16.4L702 15.4L711 15.4L720 14.6L729 14.7L738 15.1L747 14.5L756 14.7L765 14.0L774 12.8L783 12.6L792 11.8L801 11.9L810 13.2L819 13.8L828 15.6L837 16.8L846 17.1L855 18.2L864 18.2L873 18.3L882 19.3L891 19.4L900 20.4V32ZM87 16.6q33 -1.2 83 -0.9q-42 1.9 -83 0.0ZM725 6.5q42 -1.7 106 -0.6q-53 2.8 -106 0.0ZM216 10.5q50 -0.9 125 -0.6q-63 1.5 -125 0.0ZM594 10.6q72 -1.7 180 -0.6q-90 2.8 -180 0.0ZM505 13.2q37 -1.7 93 0.8q-47 2.6 -93 0.0ZM507 16.8q25 -1.6 62 -0.6q-31 2.5 -62 0.0ZM73 12.5q47 -1.9 116 0.1q-58 3.1 -116 0.0ZM731 5.8q37 -1.4 92 0.7q-46 2.3 -92 0.0ZM323 11.0q48 -1.5 121 -0.7q-61 2.4 -121 0.0ZM653 13.2q37 -0.8 93 0.3q-46 1.2 -93 0.0ZM433 14.4q36 -1.3 89 1.0q-45 2.1 -89 0.0ZM340 10.3q31 -1.0 77 -0.4q-39 1.5 -77 0.0ZM596 9.7q40 -1.1 100 0.8q-50 1.8 -100 0.0ZM55 12.4q26 -1.0 64 0.2q-32 1.6 -64 0.0ZM272 9.0q33 -0.9 83 -0.9q-42 1.5 -83 0.0ZM671 8.6q59 -1.9 148 0.9q-74 3.1 -148 0.0ZM247 7.2q21 -2.0 53 -0.2q-26 3.1 -53 0.0Z'/%3E%3C/svg%3E") 0 0/72rem 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 32' preserveAspectRatio='none'%3E%3Cpath d='M0 32V20.4L9 21.3L18 20.8L27 21.0L36 20.0L45 18.7L54 18.5L63 17.5L72 17.7L81 18.6L90 18.6L99 19.6L108 19.8L117 19.2L126 19.6L135 18.9L144 18.8L153 19.5L162 19.2L171 19.8L180 19.8L189 18.5L198 17.9L207 16.1L216 14.4L225 13.9L234 12.7L243 12.8L252 13.3L261 12.8L270 13.4L279 13.1L288 12.5L297 13.1L306 13.0L315 13.8L324 15.4L333 15.9L342 17.2L351 17.6L360 16.9L369 17.0L378 15.9L387 15.4L396 15.9L405 15.6L414 16.5L423 17.2L432 16.9L441 17.5L450 17.2L459 17.0L468 18.0L477 18.3L486 19.7L495 21.3L504 21.8L513 22.8L522 22.7L531 21.7L540 21.5L549 20.2L558 19.7L567 19.8L576 19.0L585 19.0L594 18.5L603 17.0L612 16.5L621 15.2L630 14.4L639 14.9L648 14.7L657 15.7L666 16.7L675 16.5L684 17.0L693 16.4L702 15.4L711 15.4L720 14.6L729 14.7L738 15.1L747 14.5L756 14.7L765 14.0L774 12.8L783 12.6L792 11.8L801 11.9L810 13.2L819 13.8L828 15.6L837 16.8L846 17.1L855 18.2L864 18.2L873 18.3L882 19.3L891 19.4L900 20.4V32ZM87 16.6q33 -1.2 83 -0.9q-42 1.9 -83 0.0ZM725 6.5q42 -1.7 106 -0.6q-53 2.8 -106 0.0ZM216 10.5q50 -0.9 125 -0.6q-63 1.5 -125 0.0ZM594 10.6q72 -1.7 180 -0.6q-90 2.8 -180 0.0ZM505 13.2q37 -1.7 93 0.8q-47 2.6 -93 0.0ZM507 16.8q25 -1.6 62 -0.6q-31 2.5 -62 0.0ZM73 12.5q47 -1.9 116 0.1q-58 3.1 -116 0.0ZM731 5.8q37 -1.4 92 0.7q-46 2.3 -92 0.0ZM323 11.0q48 -1.5 121 -0.7q-61 2.4 -121 0.0ZM653 13.2q37 -0.8 93 0.3q-46 1.2 -93 0.0ZM433 14.4q36 -1.3 89 1.0q-45 2.1 -89 0.0ZM340 10.3q31 -1.0 77 -0.4q-39 1.5 -77 0.0ZM596 9.7q40 -1.1 100 0.8q-50 1.8 -100 0.0ZM55 12.4q26 -1.0 64 0.2q-32 1.6 -64 0.0ZM272 9.0q33 -0.9 83 -0.9q-42 1.5 -83 0.0ZM671 8.6q59 -1.9 148 0.9q-74 3.1 -148 0.0ZM247 7.2q21 -2.0 53 -0.2q-26 3.1 -53 0.0Z'/%3E%3C/svg%3E") 0 0/72rem 100%;pointer-events:none}
+.valeurs::after{bottom:auto;top:calc(100% - 1px);transform:scale(-1)}
+
+/* ---------- mêmes arrondis partout */
+.btn,.tiroir summary,input:not([type=checkbox],[type=radio],[type=range]),select,textarea,.choix label{border-radius:.65rem}
+.carton,.carte,.avis li,.compare,.ouvre .deux>img,.petits img,.sombre .deux img,.essai,.feuille .direct{border-radius:.9rem}
+.deroule ul,.tiroir nav{border-radius:.9rem}.tiroir nav{overflow:hidden auto}
+.exemple,.compare span{border-radius:2rem}
+
+/* ---------- texte de Thomas : un aplat de peinture derrière la photo, les deux couteaux toujours dans le cadre */
+.recit-thomas::before,.recit-thomas>img{grid-area:1/1}
+.recit-thomas::before{content:"";align-self:stretch;border-radius:.9rem;background:var(--rose);transform:translate(-1.1rem,1.1rem)}
+.recit-thomas>img{position:relative;object-position:12% 42%}
+
+/* ---------- villes en pastilles */
+.villes{display:flex;flex-wrap:wrap;gap:.55rem;font-size:1.02rem}
+.villes li{border:0;padding:.45rem 1.05rem;background:#fff;border-radius:2rem}
+
+/* ---------- avis : grand guillemet peint */
+.avis li{position:relative}
+.avis li::after{content:"”";position:absolute;right:1.2rem;top:.75rem;font-size:5.5rem;font-weight:800;line-height:1;height:2.6rem;overflow:hidden;color:var(--rose);pointer-events:none}
+
+@media(max-width:50em){
+ .ouvre .deux>img{border-radius:0}.feuille .direct{border-radius:1.5rem 1.5rem 0 0}
+ .recit-thomas::before{transform:translate(-.55rem,.55rem)}
+ .avis ul{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(50% - 50vw);padding-inline:clamp(1.15rem,4.5vw,4rem);scroll-padding-inline:clamp(1.15rem,4.5vw,4rem);gap:.9rem}
+ .avis ul::-webkit-scrollbar{display:none}
+ .avis li{flex:0 0 min(80vw,21rem);scroll-snap-align:start}
+}
+@media(min-width:22em) and (max-width:50em){
+ .valeurs ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1.2rem}
+ .valeurs li{grid-template-columns:minmax(0,1fr)}.valeurs .ico{grid-row:auto;width:3.4rem;height:3.4rem;padding:.85rem;margin-bottom:.8rem}
+ .valeurs h3{font-size:1.2rem}.valeurs p{font-size:1rem;line-height:1.45}
+}

@@ -115,7 +115,7 @@
     if (!e.isIntersecting) return;
     oeil.unobserve(e.target); e.target.classList.add('vu');
   }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-  const cibles = $$('main h2, .recit-thomas>img, .valeurs li, .avis li, .faq .liste, .aussi li, .contact:not(.complet) .carton');
+  const cibles = $$('main h2, .recit-thomas>img, .valeurs li, .avis ul, .faq .liste, .aussi li, .contact:not(.complet) .carton');
   cibles.forEach(c => {
     if (c.getBoundingClientRect().top < innerHeight * .9 && !mur) { c.classList.add('vu'); return; }
     const freres = [...c.parentElement.children].filter(x => cibles.includes(x));
