@@ -1,0 +1,80 @@
+/* Version 4 : par-dessus styles.css. Sans JavaScript ou si le visiteur refuse les animations, tout est visible et immobile. */
+
+/* ---------- arrivée : le mur */
+.scene{position:sticky;z-index:0;top:var(--colle,5.2rem);padding:0;background:var(--brun)}
+.mur{position:relative;display:grid;min-height:max(calc(100svh - 5.3rem),calc(46vw + 13rem));overflow:hidden;background:#5a1c29;transform-origin:50% 0;isolation:isolate}
+.peint,.peint img{position:absolute;inset:0;width:100%;height:100%}.peint img{object-fit:cover;object-position:50% 100%}
+.mots{position:relative;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:1.4rem clamp(2rem,5vw,5rem);align-items:end;align-self:start;padding-top:clamp(1.8rem,5svh,3.4rem);color:#fff}
+.scene h1{font-size:clamp(2.35rem,4.7vw,4.2rem)}.scene h1 span{font-weight:800}.scene h1 .l2{font-weight:400}.scene h1 .activites{color:var(--rose);font-weight:600}
+.mots p{font-size:1.2rem;line-height:1.45}
+.mots .actions{position:relative;z-index:3}
+.mots .btn{background:#fff;border-color:#fff;color:var(--brique)}.mots .btn:hover{background:var(--rose);border-color:var(--rose)}
+.mots .btn.vide{background:rgb(42 16 21/.72);border-color:#fff;color:#fff}.mots .btn.vide:hover{background:#fff;color:var(--brun)}
+.scene :focus-visible{outline-color:#fff;outline-offset:4px;box-shadow:0 0 0 4px var(--brun)}
+.brut{display:none;position:absolute;inset:0;z-index:2;pointer-events:none}
+.brut canvas{position:absolute;inset:0;width:100%;height:100%}
+.peindre .brut{display:block;background:#8f8478 url(assets/mur-2000-brut.webp) 50% 100%/cover}
+.peindre .brut.toile{background:none}
+.rouleau{position:absolute;left:0;top:0;z-index:4;pointer-events:none;will-change:transform;filter:drop-shadow(0 10px 10px rgb(20 5 8/.45))}
+.rouleau[hidden]{display:none}
+.voile{position:absolute;inset:0;z-index:5;background:var(--brun);opacity:0;pointer-events:none}
+.anime .mur,.anime .voile{will-change:transform,opacity}
+
+/* ---------- la suite glisse par-dessus, comme une feuille */
+:where(.feuille>*){background:#fff}
+.feuille{position:relative;z-index:1;margin-top:-1.5rem;background:var(--brun);border-radius:1.5rem 1.5rem 0 0;box-shadow:0 -18px 50px -12px rgb(20 5 8/.55)}
+.feuille>.sombre:first-of-type{border-radius:inherit;padding-top:clamp(3.2rem,7vw,6rem)}
+.feuille .direct{bottom:auto;top:0;transform:translateY(calc(-100% - 1.8rem));z-index:2;border-radius:3px;box-shadow:0 18px 40px -16px rgb(20 5 8/.6)}
+
+/* ---------- prestations à faire glisser */
+.carrousel{margin-inline:calc(50% - 50vw)}
+.carrousel .cartes{--carte:min(76vw,21.5rem);display:flex;gap:clamp(.9rem,2vw,1.6rem);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:1.6rem max(clamp(1.15rem,4.5vw,4rem),(100vw - 77rem)/2) 2.2rem}
+.carrousel .cartes::-webkit-scrollbar{display:none}
+.carrousel .cartes li{flex:0 0 var(--carte);scroll-snap-align:center;border-radius:.9rem;min-height:27rem}
+.anime .carrousel .cartes li{transform:perspective(900px) rotateY(calc(var(--d,0)*-12deg)) scale(calc(1 - var(--a,0)*.06));box-shadow:0 24px 40px -22px rgb(0 0 0/.7);will-change:transform}
+.carrousel .cartes img{aspect-ratio:5/4}
+.fleches{display:flex;align-items:center;gap:.8rem;width:min(100% - 2*clamp(1.15rem,4.5vw,4rem),77rem);margin-inline:auto}
+.fleches button{width:3.2rem;height:3.2rem;border-radius:50%;border:1.5px solid rgb(255 255 255/.55);background:none;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.fleches button:hover{background:#fff;color:var(--brun)}.fleches button[aria-disabled=true]{opacity:.35;cursor:default;background:none;color:#fff}
+.fleches svg{width:1.4rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.jauge{flex:1;height:2px;margin-left:.6rem;background:rgb(255 255 255/.25);overflow:hidden}.jauge i{display:block;height:100%;width:34%;background:var(--rose);transform:translateX(calc(var(--part,0)*194%))}
+
+/* ---------- titres soulignés au pinceau, dessinés à l'arrivée */
+.coup{display:block;width:min(11rem,55%);height:.95rem;margin-top:.65rem;color:var(--rose);overflow:visible}
+.valeurs .coup,.sombre .coup{color:#b8506a}.valeurs .coup{color:var(--rose)}
+.anime .coup{transform:scaleX(0);transform-origin:0 50%;transition:transform .8s cubic-bezier(.5,.1,.2,1) .25s}
+.anime .vu>.coup{transform:none}
+
+/* ---------- apparitions */
+.anime .ap{opacity:0;translate:0 1.5rem;transition:opacity .6s ease-out var(--r,0s),translate .75s cubic-bezier(.2,.75,.2,1) var(--r,0s)}
+.anime .ap.vu{opacity:1;translate:0}
+.reperes b{font-variant-numeric:tabular-nums}
+
+/* ---------- la photo touchée devient l'image de la page */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.tete{view-transition-name:tete}
+.ouvre .deux>img{view-transition-name:photo}
+::view-transition-group(photo){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,.1,.1,1)}
+::view-transition-old(photo),::view-transition-new(photo){height:100%;width:100%;object-fit:cover}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+
+@media(max-width:68em){
+ .mots{align-items:start}
+ .anime .barre{transition:translate .35s cubic-bezier(.2,.75,.2,1),visibility .35s}
+ .peindre .barre{translate:0 110%;transition:none!important}
+ .anime .barre.cachee{translate:0 110%;visibility:hidden}
+}
+@media(max-width:50em){
+ .scene{top:var(--colle,4.2rem)}
+ .mur{min-height:max(calc(100svh - 8.6rem),calc(100vw + 17rem))}
+ .mots{grid-template-columns:minmax(0,1fr);padding-top:1.7rem;gap:.9rem}.mots .actions{margin-top:1rem}
+ .scene h1{font-size:clamp(2.1rem,9.6vw,3.2rem)}
+ .mots p{font-size:1.1rem}.mots .actions{display:flex;flex-flow:row wrap;gap:.6rem}.mots .btn{padding-inline:clamp(.6rem,3.2vw,1.5rem);flex:0 1 auto;width:auto}
+ .feuille .direct{position:static;transform:none;border-radius:1.5rem 1.5rem 0 0;box-shadow:none;padding-top:1.8rem}
+ .feuille>.sombre:first-of-type{border-radius:0;padding-top:3rem}
+ .peindre .brut{background-image:url(assets/mur-tel-900-brut.webp)}
+ .carrousel .cartes{padding-inline:calc(50vw - var(--carte)/2)}
+}
+/* très grand texte : le mur grandit avec lui, le décor reste dessous, sans peinture */
+@media(max-width:20em){.mur{min-height:0}.mots{padding-bottom:92vw}.peint{top:auto;height:125vw;-webkit-mask:linear-gradient(transparent,#000 25%);mask:linear-gradient(transparent,#000 25%)}.peindre .brut{display:none}.scene{position:relative;top:0}.carrousel .cartes{--carte:88vw}.carrousel .cartes li{min-height:0}.carrousel h3,.carrousel .btn{hyphens:auto}.carrousel h3{font-size:1.2rem!important}.carrousel .appel{padding-inline:1rem}.carrousel .appel .btn{padding-inline:.6rem}}
+@media(prefers-reduced-motion:reduce){.scene{position:relative;top:0}.carrousel .cartes{scroll-behavior:auto}}
