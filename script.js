@@ -70,18 +70,30 @@
     });
     vide.hidden = true;
   })).catch(() => {});
-  // Questions : la réponse s'ouvre et se ferme en douceur (sans script, l'ouverture est simple)
+  // Questions : la place est faite d'un coup, puis tout ce qui suit glisse (déplacement seul, sans recalcul de la page à chaque image).
+  // Sans script, ou si le visiteur refuse les animations, l'ouverture est simple.
+  let enCours;
   document.querySelectorAll('.faq details').forEach(d => {
-    const r = d.querySelector('.reponse'); let a;
-    d.addEventListener('toggle', () => { if (!a) d.classList.toggle('ouvert', d.open); });
+    const r = d.querySelector('.reponse'), p = r.firstElementChild;
+    d.addEventListener('toggle', () => { if (!enCours) d.classList.toggle('ouvert', d.open); });
     d.querySelector('summary').addEventListener('click', e => {
-      if (!r.animate || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      if (!d.animate || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
       e.preventDefault();
-      const ouvrir = !d.classList.contains('ouvert'), de = d.open ? r.offsetHeight : 0;
-      if (a) a.cancel();
-      d.open = true; d.classList.toggle('ouvert', ouvrir);
-      a = r.animate([{ height: de + 'px', opacity: ouvrir ? .2 : 1 }, { height: (ouvrir ? r.scrollHeight : 0) + 'px', opacity: ouvrir ? 1 : 0 }], { duration: 340, easing: 'cubic-bezier(.3,.7,.2,1)' });
-      a.onfinish = () => { a = null; d.open = ouvrir; };
+      if (enCours && enCours.d === d) { d.classList.toggle('ouvert'); enCours.anims.forEach(a => a.reverse()); return; }
+      if (enCours) enCours.finir();
+      const ouvrir = !d.open, suite = [];
+      for (let n = d; n && n !== document.body; n = n.parentElement)
+        for (let f = n.nextElementSibling; f; f = f.nextElementSibling) if (f.offsetHeight && !f.matches('.deux>*')) suite.push(f);
+      const haut = () => suite.map(f => f.getBoundingClientRect().top);
+      d.open = false; const ferme = haut(); d.open = true; const ouvert = haut(), h = r.offsetHeight;
+      d.classList.toggle('ouvert', ouvrir);
+      const t = { duration: Math.min(520, 360 + h * .6), easing: 'cubic-bezier(.45,.05,.2,1)', fill: 'both', direction: ouvrir ? 'normal' : 'reverse' };
+      if (!ouvrir) t.easing = 'cubic-bezier(.8,0,.55,.95)'; // la même courbe, lue à l'envers
+      const anims = [d.animate([{ clipPath: `inset(0 0 ${h}px 0 round .9rem)` }, { clipPath: 'inset(0 0 0 0 round .9rem)' }], t),
+        p.animate([{ opacity: 0, transform: 'translateY(-.6rem)' }, { opacity: 0, offset: .15 }, { opacity: 1, transform: 'none' }], t)];
+      suite.forEach((f, i) => { const y = ferme[i] - ouvert[i]; if (y && Math.min(ferme[i], ouvert[i]) < innerHeight + 80) anims.push(f.animate([{ transform: `translateY(${y}px)` }, { transform: 'none' }], t)); });
+      const finir = () => { d.open = d.classList.contains('ouvert'); anims.forEach(a => a.cancel()); enCours = null; };
+      enCours = { d, anims, finir }; anims[0].onfinish = finir;
     });
   });
   // Avis Google : la section est reliée dès que data-lieu et data-cle sont remplis (voir page.py)
