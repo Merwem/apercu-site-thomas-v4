@@ -62,14 +62,14 @@
       return;
     }
     const groupes = Object.entries(Realisations.categories).map(([k, n]) => [n, tout.filter(r => r.categorie === k)]).filter(([, l]) => l.length);
-    if (!groupes.length) return;
+    if (!groupes.length) { z.querySelector('.vide-liste').hidden = false; return; }
     const vide = z.querySelector('.vide-liste'); essai(vide);
     groupes.forEach(([n, liste]) => {
       const g = document.createElement('div'), h = document.createElement('h2'), ul = document.createElement('ul');
       g.className = 'groupe'; h.textContent = n; remplir(ul, liste); g.append(h, ul); vide.before(g);
     });
     vide.hidden = true;
-  })).catch(() => {});
+  })).then(() => document.dispatchEvent(new Event('chantiers'))).catch(() => { const v = document.querySelector('.vide-liste'); if (v) v.hidden = false; });
   // Questions : la place est faite d'un coup, puis tout ce qui suit glisse (déplacement seul, sans recalcul de la page à chaque image).
   // Sans script, ou si le visiteur refuse les animations, l'ouverture est simple.
   let enCours;

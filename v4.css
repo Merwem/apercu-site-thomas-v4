@@ -113,28 +113,55 @@
  .valeurs h3{font-size:1.2rem}.valeurs p{font-size:1rem;line-height:1.45}
 }
 
-/* ---------- réalisations : cartes qui mènent à la page du chantier */
-.chantier h3 a,.chantier h2 a{text-decoration:none}.chantier h3 a:hover{text-decoration:underline;text-decoration-thickness:2px}
+/* ---------- réalisations : une carte par chantier. L'image se compare, le panneau de texte ouvre le chantier. */
+.chantiers ul{gap:clamp(1.4rem,2.8vw,2.4rem)}
+.mode-emploi{max-width:38rem;margin-top:1.1rem}
+.chantier{position:relative;display:flex;flex-direction:column;height:100%;border-radius:.9rem;background:var(--sable);transition:box-shadow .35s,translate .35s cubic-bezier(.2,.75,.2,1)}
+.chantier .compare{flex:none;border-radius:.9rem}
+.chantier .fiche{position:relative;flex:1;display:flex;flex-direction:column;padding:1.3rem 1.4rem 1.4rem}
+.chantier h3,.chantier h2{margin:0 0 .25rem;font-size:1.5rem}
+.chantier h3 a,.chantier h2 a{text-decoration:none}.chantier .fiche a::after{content:"";position:absolute;inset:0;border-radius:.9rem}
+.chantier .fiche a:focus-visible{outline:0}.chantier .fiche a:focus-visible::after{outline:3px solid var(--brique);outline-offset:-3px}
+.vers{display:flex;align-items:center;gap:.8rem;margin-top:auto;padding-top:1.2rem;font-weight:700;color:var(--brique)}
+.vers .ico,.rond{flex:none;box-sizing:border-box;width:2.9rem;height:2.9rem;padding:.75rem;border-radius:50%;background:var(--brique);color:#fff;transition:translate .3s cubic-bezier(.2,.75,.2,1),background .2s}
+.rond .ico{display:block;width:100%;height:100%}
 a.compare{display:block}
-.vers{display:block;margin-top:.9rem;text-decoration:none;border-radius:.65rem}
-.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;margin-bottom:.5rem}
-.mini>span{position:relative;aspect-ratio:1;border-radius:.5rem;overflow:hidden;background:var(--sable)}
-.mini img{width:100%;height:100%;object-fit:cover;transition:scale .5s cubic-bezier(.2,.8,.2,1)}.vers:hover .mini img{scale:1.06}
-.mini b{position:absolute;inset:0;display:grid;place-items:center;background:rgb(42 16 21/.62);color:#fff;font-size:1.15rem}
-.vers-texte{display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem;font-weight:700;color:var(--brique)}
-.vers-texte .ico{transition:translate .25s cubic-bezier(.2,.8,.2,1)}.vers:hover .ico{translate:.4rem}
+@media(hover:hover){
+ .chantier:has(.fiche:hover){translate:0 -.3rem;box-shadow:0 26px 44px -26px rgb(42 16 21/.55)}
+ .chantier .fiche:hover .ico,.suivant:hover .rond{translate:.45rem;background:var(--brique2)}
+ .chantier .fiche:hover h3 a,.suivant:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
+}
+/* un seul chantier dans la rubrique : il prend toute la largeur */
+@media(min-width:50.01em){
+ .chantiers li:only-child{grid-column:1/-1}
+ .chantiers li:only-child .chantier{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+ .chantiers li:only-child .fiche{justify-content:center;padding:2rem clamp(1.8rem,4vw,3.6rem)}
+ .chantiers li:only-child h3{font-size:clamp(1.7rem,2.6vw,2.4rem);line-height:1.12}.chantiers li:only-child .vers{margin-top:.6rem}
+}
 
 /* ---------- la page d'un chantier */
-.un-chantier{padding-block:clamp(1.2rem,3vw,2.4rem) clamp(3.5rem,7vw,6rem)}
-.un-chantier h1{font-size:clamp(2rem,3.9vw,3.4rem)}
-.un-chantier h2{margin:clamp(2.6rem,5vw,4.4rem) 0 clamp(1.2rem,2.4vw,1.8rem)}
-.retour{display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem;font-weight:700;text-decoration:none;margin-bottom:clamp(.8rem,2vw,1.6rem)}.retour:hover{color:var(--brique)}
+[data-range]{display:none!important}
+.un-chantier{padding-block:clamp(1rem,2.4vw,1.8rem) clamp(3.5rem,7vw,6rem)}
+.un-chantier h1{font-size:clamp(2rem,4.4vw,3.8rem);max-width:20ch}.un-chantier h1:focus{outline:0}
+.un-chantier h2{margin:clamp(2.8rem,6vw,5rem) 0 clamp(1.2rem,2.4vw,1.8rem)}
+.retour{display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem;font-weight:700;text-decoration:none;margin-bottom:clamp(.6rem,1.6vw,1.2rem)}.retour:hover{color:var(--brique)}
 .retour .ico{transform:scaleX(-1);transition:translate .25s}.retour:hover .ico{translate:-.3rem}
-.presente{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.6rem,5vw,4.5rem);align-items:center}
-.presente.seul{grid-template-columns:minmax(0,46rem)}
 .un-chantier .exemple{display:inline-block;margin-bottom:.9rem}
-.un-chantier .lieu{margin-top:.9rem;font-weight:700;color:var(--brique)}.un-chantier .recit{margin-top:1.1rem}
+.un-chantier .lieu{margin-top:.8rem;font-weight:700;color:var(--brique)}
+.vedette{margin-top:clamp(1.4rem,3vw,2.4rem)}.vedette .compare{aspect-ratio:3/2;width:100%;max-height:76svh}
+.travaux{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1rem clamp(1.6rem,5vw,4.5rem);margin-top:clamp(2.8rem,6vw,5rem)}.un-chantier .travaux h2{margin:0}
+.travaux .recit{font-size:1.2rem;line-height:1.65;white-space:pre-line}
 .absent{padding-block:clamp(3rem,8vw,6rem)}.absent p{margin:1rem 0 1.6rem}
+.suivant{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) auto;align-items:center;gap:clamp(1rem,3vw,2.4rem);margin-top:clamp(2.8rem,6vw,5rem);padding-right:clamp(1rem,3vw,2.4rem);border-radius:.9rem;background:var(--sable);text-decoration:none}
+.suivant .compare{display:block}.suivant .compare img{pointer-events:none}.suivant .compare span{display:none}
+.suivant .texte{display:grid;gap:.2rem;padding-block:1rem}.suivant b{font-size:clamp(1.2rem,2.4vw,1.8rem);line-height:1.15;overflow-wrap:anywhere}
+
+/* l'image de la carte s'agrandit jusqu'à sa place, le reste se fond */
+::view-transition-group(chantier){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,.05,.1,1);overflow:hidden;border-radius:.9rem;z-index:2}
+::view-transition-image-pair(chantier){height:100%}
+::view-transition-old(chantier),::view-transition-new(chantier){width:100%;height:100%;object-fit:cover}
+.anime .galerie .ap{translate:0 2.2rem}.anime .galerie .ap.vu{translate:0}
+.anime .galerie .ap:not(.vu) img{scale:1.16}.anime .galerie img{transition-duration:.9s}
 
 /* galerie : la largeur et la hauteur de chaque photo sont calculées pour remplir les rangées */
 .galerie{display:flex;flex-wrap:wrap;gap:.5rem}
@@ -154,7 +181,9 @@ dialog.vision[open]{display:grid;place-items:center}
 .vision .compte{position:absolute;left:0;right:0;bottom:1.1rem;max-width:none;text-align:center;font-weight:700;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){.vision[open]{animation:vision .22s ease-out}@keyframes vision{from{opacity:0}}}
 @media(max-width:50em){
- .presente{grid-template-columns:minmax(0,1fr)}.galerie button{border-radius:.65rem}
+ .travaux{grid-template-columns:minmax(0,1fr)}.travaux .recit{font-size:1.1rem}.vedette .compare{aspect-ratio:4/3}.galerie button{border-radius:.65rem}
+ .suivant{grid-template-columns:minmax(0,7rem) minmax(0,1fr) auto;padding-right:.9rem}.suivant .compare{aspect-ratio:1}.suivant .rond{width:2.6rem;height:2.6rem;padding:.65rem}
  .vision>img{max-width:100vw;max-height:calc(100dvh - 11rem);border-radius:0}
  .vision .prec,.vision .suiv{top:auto;bottom:1.2rem}.vision .compte{bottom:2rem}
 }
+@media(max-width:20em){.suivant{grid-template-columns:minmax(0,1fr);padding:.8rem}.suivant .compare{aspect-ratio:4/3}}

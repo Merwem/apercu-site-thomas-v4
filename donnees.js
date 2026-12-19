@@ -116,21 +116,18 @@
     return f;
   };
 
-  // la carte, dans les listes du site
+  // la carte : l'avant / après, puis un panneau de texte qui ouvre le chantier. Aucune autre photo ici.
+  const image = (r, href) => { // sans photo après : la photo de couverture, qui ouvre aussi le chantier
+    if (r.apres) return comparateur(r);
+    const c = href ? lien('', href, 'compare') : el('div', '', 'compare');
+    if (href) { c.tabIndex = -1; c.setAttribute('aria-hidden', 'true'); }
+    c.append(photo(couverture(r), ''), el('span', 'Photo du chantier')); return c;
+  };
   const carte = (r, niveau = 'h3', sansCategorie = false) => {
-    const a = el('article', '', 'chantier'), n = (r.photos || []).length, t = el(niveau);
-    if (r.apres) a.append(comparateur(r));
-    else { const c = lien('', adresse(r), 'compare'); c.tabIndex = -1; c.setAttribute('aria-hidden', 'true'); c.append(photo(couverture(r), '')); a.append(c); }
-    t.append(lien(r.titre, adresse(r)));
-    a.append(t, el('p', [!sansCategorie && CATEGORIES[r.categorie], r.ville].filter(Boolean).join(', '), 'lieu'));
-    const v = lien('', adresse(r), 'vers'), l = el('span', n ? `Voir le chantier, ${n} photo${n > 1 ? 's' : ''}` : 'Voir le chantier', 'vers-texte');
-    v.setAttribute('aria-label', `${l.textContent} : ${r.titre}`); l.insertAdjacentHTML('beforeend', FLECHE);
-    if (n > 1) {
-      const m = el('span', '', 'mini');
-      r.photos.slice(0, 4).forEach((x, i) => { const c = el('span'); c.append(photo(x.p, '')); if (i === 3 && n > 4) c.append(el('b', '+' + (n - 4))); m.append(c); });
-      v.append(m);
-    }
-    v.append(l); a.append(v);
+    const a = el('article', '', 'chantier'), p = el('div', '', 'fiche'), t = el(niveau), v = el('p', 'Voir le chantier', 'vers');
+    t.append(lien(r.titre, adresse(r))); v.setAttribute('aria-hidden', 'true'); v.insertAdjacentHTML('beforeend', FLECHE);
+    p.append(t, el('p', [!sansCategorie && CATEGORIES[r.categorie], r.ville].filter(Boolean).join(', '), 'lieu'), v);
+    a.append(image(r, adresse(r)), p);
     return a;
   };
 
@@ -191,25 +188,20 @@
   };
 
   // ----- La page d'un chantier
-  const page = r => {
-    const s = el('section', '', 'un-chantier'), g = el('div', '', 'large'), h = el('div', '', 'presente'), t = el('div');
+  const page = (r, suivant) => {
+    const s = el('section', '', 'un-chantier'), g = el('div', '', 'large'), h = el('div', '', 'presente'), n = (r.photos || []).length;
     const retour = lien('', 'realisations.html', 'retour'); retour.innerHTML = FLECHE; retour.append('Toutes les réalisations');
-    if (r.exemple) t.append(el('p', 'Exemple', 'exemple'));
-    t.append(el('h1', r.titre), el('p', [CATEGORIES[r.categorie], r.ville].filter(Boolean).join(', '), 'lieu'));
-    if (r.texte) t.append(el('p', r.texte, 'recit'));
-    h.append(t); if (r.apres) h.append(comparateur(r)); else h.classList.add('seul');
+    if (r.exemple) h.append(el('p', 'Exemple', 'exemple'));
+    h.append(el('h1', r.titre), el('p', [CATEGORIES[r.categorie], r.ville].filter(Boolean).join(', '), 'lieu'));
     g.append(retour, h);
-    if (r.photos && r.photos.length) g.append(el('h2', 'Le chantier en photos'), galerie(r));
+    if (r.apres) { const v = el('div', '', 'vedette'); v.append(comparateur(r)); v.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }); g.append(v); }
+    if (r.texte) { const t = el('div', '', 'travaux'); t.append(el('h2', 'Les travaux'), el('p', r.texte, 'recit')); g.append(t); }
+    if (n) g.append(el('h2', 'Le chantier en images'), galerie(r));
+    if (suivant) {
+      const a = lien('', adresse(suivant), 'suivant'), c = el('span', '', 'compare'), t = el('span', '', 'texte'), f = el('span', '', 'rond');
+      c.append(photo(couverture(suivant), '')); f.innerHTML = FLECHE; t.append(el('span', 'Chantier suivant'), el('b', suivant.titre), el('span', suivant.ville)); a.append(c, t, f); g.append(a);
+    }
     s.append(g); return s;
   };
   window.Realisations = Object.assign(API ? serveur : demo, { demo: !API, categories: CATEGORIES, carte, page, couverture, adresse, url });
-
-  // chantier.html : affiche le chantier demandé
-  const place = document.getElementById('chantier');
-  if (place) window.Realisations.liste().then(tout => {
-    const r = tout.find(x => String(x.id) === new URLSearchParams(location.search).get('id'));
-    if (!r) throw 0;
-    document.title = `${r.titre} | Thomas Charbonnel`; place.replaceChildren(page(r));
-    if (!API && !r.deBase) place.querySelector('.presente').before(el('p', 'Aperçu : ce chantier est visible seulement sur cet appareil.', 'essai'));
-  }).catch(() => { place.querySelector('.absent').hidden = false; });
 })();
